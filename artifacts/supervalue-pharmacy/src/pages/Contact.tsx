@@ -56,7 +56,7 @@ export default function Contact() {
                 <Phone className="w-6 h-6 text-accent mt-1 mr-4 shrink-0" />
                 <div>
                   <h4 className="font-semibold text-gray-900">Phone</h4>
-                  <p className="text-gray-600 text-sm mt-1">1-800-SUPERVALUE</p>
+                  <a href="tel:+918726085555" className="text-gray-600 text-sm mt-1 hover:text-accent transition-colors">+91 87260 85555</a>
                 </div>
               </div>
               <div className="flex items-start">

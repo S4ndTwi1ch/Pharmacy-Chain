@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { Link, useLocation } from 'wouter';
 import { Menu, X } from 'lucide-react';
 
@@ -19,12 +19,12 @@ export default function Navbar() {
   return (
     <nav className="fixed top-0 left-0 right-0 bg-white border-b border-gray-100 z-50 h-20 flex items-center">
       <div className="container mx-auto px-6 max-w-7xl flex items-center justify-between">
-        <Link href="/" className="font-heading font-bold text-2xl text-primary">
-          Supervalue Pharmacy
+        <Link href="/" className="flex items-center gap-3">
+          <img src="/logo.png" alt="Supervalue Pharmacy" className="h-12 w-auto object-contain" />
         </Link>
 
         {/* Desktop Nav */}
-        <div className="hidden md:flex items-center space-x-8">
+        <div className="hidden md:flex items-center space-x-7">
           {links.map((link) => (
             <Link
               key={link.href}
@@ -36,16 +36,17 @@ export default function Navbar() {
               {link.label}
             </Link>
           ))}
-          <Link href="/order" className="bg-accent text-white px-5 py-2 rounded-full text-sm font-bold shadow-sm hover:bg-accent/90 transition-all hover:-translate-y-0.5">
+          <Link href="/order" data-testid="link-order-now" className="bg-accent text-white px-5 py-2 rounded-full text-sm font-bold shadow-sm hover:bg-accent/90 transition-all hover:-translate-y-0.5">
             Order Now
           </Link>
         </div>
 
         {/* Mobile Toggle */}
-        <button 
+        <button
           className="md:hidden text-primary p-2"
           onClick={() => setIsOpen(!isOpen)}
           aria-label="Toggle menu"
+          data-testid="button-mobile-menu"
         >
           {isOpen ? <X size={24} /> : <Menu size={24} />}
         </button>

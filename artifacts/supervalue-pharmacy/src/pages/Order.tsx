@@ -55,7 +55,7 @@ export default function Order() {
           <div className="pt-6 border-t border-gray-100 flex flex-col gap-4">
             <Button 
               className="w-full bg-[#25D366] hover:bg-[#20bd5a] text-white py-6 text-lg"
-              onClick={() => window.open('https://wa.me/919999999999', '_blank')}
+              onClick={() => window.open('https://wa.me/918726085555', '_blank')}
             >
               <MessageCircle className="mr-2" /> Track via WhatsApp
             </Button>
@@ -282,7 +282,7 @@ export default function Order() {
                   <Phone className="w-6 h-6 text-accent" />
                   <div>
                     <p className="text-sm text-white/70">Call Us Directly</p>
-                    <p className="font-bold text-lg">1-800-SUPERVALUE</p>
+                    <a href="tel:+918726085555" className="font-bold text-lg hover:text-accent transition-colors">+91 87260 85555</a>
                   </div>
                 </div>
                 <div className="flex items-center gap-4 text-white mt-4">

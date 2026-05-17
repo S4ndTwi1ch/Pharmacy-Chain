@@ -1,10 +1,14 @@
 import { useState, useEffect } from 'react';
-import { MessageCircle, Phone } from 'lucide-react';
+import { Phone } from 'lucide-react';
+import { SiWhatsapp } from 'react-icons/si';
 import { motion, AnimatePresence } from 'framer-motion';
+
+const PHONE = 'tel:+918726085555';
+const WHATSAPP = 'https://wa.me/918726085555';
 
 export default function FloatingActions() {
   const [show, setShow] = useState(false);
-  
+
   useEffect(() => {
     const handleScroll = () => setShow(window.scrollY > 200 || window.innerWidth < 768);
     handleScroll();
@@ -19,7 +23,7 @@ export default function FloatingActions() {
   return (
     <AnimatePresence>
       {show && (
-        <motion.div 
+        <motion.div
           initial={{ opacity: 0, y: 50 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: 50 }}
@@ -30,8 +34,10 @@ export default function FloatingActions() {
             <div className="absolute right-full mr-4 top-1/2 -translate-y-1/2 px-3 py-1.5 bg-gray-900 text-white text-sm font-medium rounded-lg opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">
               Call Us
             </div>
-            <a 
-              href="tel:+919999999999"
+            <a
+              href={PHONE}
+              data-testid="button-float-call"
+              aria-label="Call Supervalue Pharmacy"
               className="w-14 h-14 bg-accent text-white rounded-full flex items-center justify-center shadow-lg hover:scale-110 transition-transform relative z-10"
             >
               <Phone size={24} />
@@ -43,13 +49,15 @@ export default function FloatingActions() {
             <div className="absolute right-full mr-4 top-1/2 -translate-y-1/2 px-3 py-1.5 bg-gray-900 text-white text-sm font-medium rounded-lg opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">
               WhatsApp Us
             </div>
-            <a 
-              href="https://wa.me/919999999999"
+            <a
+              href={WHATSAPP}
               target="_blank"
               rel="noreferrer"
+              data-testid="button-float-whatsapp"
+              aria-label="WhatsApp Supervalue Pharmacy"
               className="w-14 h-14 bg-[#25D366] text-white rounded-full flex items-center justify-center shadow-lg hover:scale-110 transition-transform relative z-10"
             >
-              <MessageCircle size={28} />
+              <SiWhatsapp size={26} />
               <div className="absolute inset-0 rounded-full border-2 border-[#25D366] animate-ping opacity-50" />
             </a>
           </div>
