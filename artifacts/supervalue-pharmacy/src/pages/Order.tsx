@@ -17,7 +17,7 @@ export default function Order() {
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [formData, setFormData] = useState({
     name: '',
-    phone: '',
+    phone: '+91 ',
     email: '',
     type: typeParam,
     medicineName: '',
