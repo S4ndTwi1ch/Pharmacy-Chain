@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Supervalue Pharmacy"
+version = "1.0.0"
+id = "artifacts/supervalue-pharmacy"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 18440
+
+[services.development]
+run = "pnpm --filter @workspace/supervalue-pharmacy run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/supervalue-pharmacy", "run", "build" ]
+publicDir = "artifacts/supervalue-pharmacy/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "18440"
+BASE_PATH = "/"
