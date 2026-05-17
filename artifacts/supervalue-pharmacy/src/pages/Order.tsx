@@ -278,20 +278,21 @@ export default function Order() {
               </ul>
 
               <div className="mt-12 pt-8 border-t border-white/10 space-y-4">
-                <div className="flex items-center gap-4 text-white">
-                  <Phone className="w-6 h-6 text-accent" />
+                <a href="tel:+918726085555" className="flex items-center gap-4 text-white hover:opacity-80 transition-opacity">
+                  <Phone className="w-6 h-6 text-accent shrink-0" />
                   <div>
                     <p className="text-sm text-white/70">Call Us Directly</p>
-                    <a href="tel:+918726085555" className="font-bold text-lg hover:text-accent transition-colors">+91 87260 85555</a>
+                    <p className="font-bold text-lg">+91 87260 85555</p>
+                    <p className="text-xs text-white/40 mt-0.5">Opens your phone dialer</p>
                   </div>
-                </div>
-                <div className="flex items-center gap-4 text-white mt-4">
+                </a>
+                <a href="https://wa.me/918726085555" target="_blank" rel="noreferrer" className="flex items-center gap-4 text-white mt-4 hover:opacity-80 transition-opacity">
                   <MessageCircle className="w-6 h-6 text-[#25D366]" />
                   <div>
-                    <p className="text-sm text-white/70">WhatsApp Support</p>
-                    <p className="font-bold text-lg">+91 99999 99999</p>
+                    <p className="text-sm text-white/70">WhatsApp Us</p>
+                    <p className="font-bold text-lg">+91 87260 85555</p>
                   </div>
-                </div>
+                </a>
               </div>
             </div>
           </motion.div>
