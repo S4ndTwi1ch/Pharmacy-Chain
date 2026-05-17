@@ -64,7 +64,10 @@ export default function Products() {
                 <cat.icon size={24} />
               </div>
               <h3 className="text-xl font-bold text-gray-900 mb-3">{cat.title}</h3>
-              <p className="text-gray-600 text-sm leading-relaxed">{cat.desc}</p>
+              <p className="text-gray-600 text-sm leading-relaxed mb-6">{cat.desc}</p>
+              <Link href={`/order?type=${encodeURIComponent(cat.title)}`} className="inline-flex items-center justify-center text-sm font-semibold bg-accent text-white px-4 py-2 rounded-md hover:bg-accent/90 transition-colors">
+                Inquire
+              </Link>
             </div>
           ))}
         </div>

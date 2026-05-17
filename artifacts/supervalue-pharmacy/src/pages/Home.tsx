@@ -88,12 +88,15 @@ export default function Home() {
             transition={{ delay: 0.2 }}
             className="flex flex-wrap gap-4"
           >
-            <Link href="/products" className="bg-primary text-white px-8 py-4 rounded-lg font-semibold hover:bg-primary/90 hover:-translate-y-1 transition-all">
+            <Link href="/order" className="bg-primary text-white px-8 py-4 rounded-lg font-semibold hover:bg-primary/90 hover:-translate-y-1 transition-all">
               Order Medicines
             </Link>
-            <Link href="/technology" className="border-2 border-primary text-primary px-8 py-4 rounded-lg font-semibold hover:bg-primary/5 hover:-translate-y-1 transition-all">
+            <button 
+              onClick={() => document.getElementById('technology-section')?.scrollIntoView({ behavior: 'smooth' })} 
+              className="border-2 border-primary text-primary px-8 py-4 rounded-lg font-semibold hover:bg-primary/5 hover:-translate-y-1 transition-all"
+            >
               Explore Our System
-            </Link>
+            </button>
           </motion.div>
         </div>
         <div className="md:w-[40%] w-full h-[400px]">
@@ -110,9 +113,10 @@ export default function Home() {
             { icon: ActivitySquare, title: "Intelligent Inventory" },
             { icon: BadgeCheck, title: "Assured Availability" }
           ].map((item, i) => (
-            <div key={i} className="flex flex-col items-center justify-center p-8 group hover:bg-gray-50/50 transition-colors">
-              <item.icon className="w-10 h-10 text-primary mb-4 group-hover:text-accent transition-colors" />
-              <h3 className="font-semibold text-gray-900 text-center">{item.title}</h3>
+            <div key={i} className="flex flex-col items-center justify-center p-8 group hover:bg-gray-50/50 transition-colors cursor-pointer relative overflow-hidden">
+              <item.icon className="w-10 h-10 text-primary mb-4 group-hover:text-accent transition-colors relative z-10" />
+              <h3 className="font-semibold text-gray-900 text-center relative z-10">{item.title}</h3>
+              <div className="absolute bottom-0 left-0 h-1 bg-accent w-0 group-hover:w-full transition-all duration-300"></div>
             </div>
           ))}
         </div>
@@ -144,7 +148,7 @@ export default function Home() {
       </section>
 
       {/* 5. Technology Section */}
-      <section className="py-24 px-6 bg-primary text-white relative overflow-hidden">
+      <section id="technology-section" className="py-24 px-6 bg-primary text-white relative overflow-hidden">
         <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCI+PHBhdGggZD0iTTAgMGg0MHY0MEgwek0yMCAyMGMwLTExLjA0Ni04Ljk1NC0yMC0yMC0yMHY0MGMxMS4wNDYgMCAyMC04Ljk1NCAyMC0yMHoiIGZpbGw9IiNmZmYiIGZpbGwtb3BhY2l0eT0iLjAyNSIvPjwvc3ZnPg==')] opacity-20"></div>
         <div className="max-w-7xl mx-auto relative z-10">
           <div className="text-center mb-16">
@@ -186,9 +190,12 @@ export default function Home() {
                 <div className="w-14 h-14 bg-primary/5 rounded-xl flex items-center justify-center shrink-0">
                   <item.icon className="w-7 h-7 text-primary" />
                 </div>
-                <div>
+                <div className="flex flex-col">
                   <h3 className="font-semibold text-xl text-gray-900 mb-2">{item.title}</h3>
-                  <p className="text-gray-600">{item.desc}</p>
+                  <p className="text-gray-600 mb-4 flex-grow">{item.desc}</p>
+                  <Link href="/services" className="text-accent font-semibold text-sm hover:underline mt-auto inline-flex items-center">
+                    Learn More &rarr;
+                  </Link>
                 </div>
               </div>
             ))}
@@ -202,7 +209,7 @@ export default function Home() {
         <p className="text-lg text-gray-600 mb-10 leading-relaxed">
           Through Supervalue Pharmacy Pvt. Ltd., we maintain direct partnerships with leading national and global pharmaceutical manufacturers. This institutional strength allows us to provide unmatched reliability at the retail level.
         </p>
-        <Link href="/supply-network" className="inline-flex items-center gap-2 text-primary font-bold text-lg hover:text-accent transition-colors">
+        <Link href="/supply-network" className="inline-flex items-center gap-2 bg-primary text-white px-8 py-4 rounded-lg font-semibold hover:bg-primary/90 transition-colors shadow-sm">
           Explore Supply Network <ChevronRight size={20} />
         </Link>
       </section>

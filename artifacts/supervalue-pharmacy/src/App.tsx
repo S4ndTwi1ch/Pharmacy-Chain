@@ -11,6 +11,7 @@ import Technology from "@/pages/Technology";
 import SupplyNetwork from "@/pages/SupplyNetwork";
 import Products from "@/pages/Products";
 import Contact from "@/pages/Contact";
+import Order from "@/pages/Order";
 
 const queryClient = new QueryClient();
 
@@ -25,6 +26,7 @@ function Router() {
         <Route path="/supply-network" component={SupplyNetwork} />
         <Route path="/products" component={Products} />
         <Route path="/contact" component={Contact} />
+        <Route path="/order" component={Order} />
         <Route component={NotFound} />
       </Switch>
     </Layout>

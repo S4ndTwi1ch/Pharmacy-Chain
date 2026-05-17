@@ -36,6 +36,9 @@ export default function Navbar() {
               {link.label}
             </Link>
           ))}
+          <Link href="/order" className="bg-accent text-white px-5 py-2 rounded-full text-sm font-bold shadow-sm hover:bg-accent/90 transition-all hover:-translate-y-0.5">
+            Order Now
+          </Link>
         </div>
 
         {/* Mobile Toggle */}
@@ -64,6 +67,13 @@ export default function Navbar() {
                 {link.label}
               </Link>
             ))}
+            <Link
+              href="/order"
+              onClick={() => setIsOpen(false)}
+              className="text-base font-bold px-4 py-3 rounded-md bg-accent text-white text-center mt-2"
+            >
+              Order Now
+            </Link>
           </div>
         </div>
       )}

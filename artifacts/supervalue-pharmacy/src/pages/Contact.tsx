@@ -1,15 +1,19 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { MapPin, Phone, Mail, Clock } from 'lucide-react';
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
+import { useToast } from "@/hooks/use-toast";
 
 export default function Contact() {
+  const { toast } = useToast();
+  const [formData, setFormData] = useState({ name: '', email: '', phone: '', message: '' });
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    // Simulate form submission
-    alert("Message received. Our team will contact you shortly.");
+    toast({ title: "Message Received", description: "Our team will contact you within 24 hours." });
+    setFormData({ name: '', email: '', phone: '', message: '' });
   };
 
   return (
@@ -79,20 +83,20 @@ export default function Contact() {
               <div className="grid md:grid-cols-2 gap-6">
                 <div className="space-y-2">
                   <label className="text-sm font-medium text-gray-700">Full Name</label>
-                  <Input required placeholder="John Doe" className="w-full" />
+                  <Input required placeholder="John Doe" className="w-full" value={formData.name} onChange={e => setFormData({...formData, name: e.target.value})} />
                 </div>
                 <div className="space-y-2">
                   <label className="text-sm font-medium text-gray-700">Email Address</label>
-                  <Input required type="email" placeholder="john@company.com" className="w-full" />
+                  <Input required type="email" placeholder="john@company.com" className="w-full" value={formData.email} onChange={e => setFormData({...formData, email: e.target.value})} />
                 </div>
               </div>
               <div className="space-y-2">
                 <label className="text-sm font-medium text-gray-700">Phone Number</label>
-                <Input required type="tel" placeholder="+1 (555) 000-0000" className="w-full" />
+                <Input required type="tel" placeholder="+1 (555) 000-0000" className="w-full" value={formData.phone} onChange={e => setFormData({...formData, phone: e.target.value})} />
               </div>
               <div className="space-y-2">
                 <label className="text-sm font-medium text-gray-700">Message / Requirement</label>
-                <Textarea required placeholder="Please detail your institutional or personal requirement..." className="w-full min-h-[150px]" />
+                <Textarea required placeholder="Please detail your institutional or personal requirement..." className="w-full min-h-[150px]" value={formData.message} onChange={e => setFormData({...formData, message: e.target.value})} />
               </div>
               <Button type="submit" className="w-full md:w-auto px-8 bg-primary hover:bg-primary/90 text-white">
                 Submit Request
