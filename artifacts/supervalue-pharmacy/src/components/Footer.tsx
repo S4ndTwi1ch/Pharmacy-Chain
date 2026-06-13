@@ -87,9 +87,9 @@ export default function Footer() {
                 <SiWhatsapp className="w-4 h-4 text-[#25D366] shrink-0" />
                 <span>WhatsApp Us</span>
               </a>
-              <a href="mailto:info@supervaluepharmacy.in" className="flex items-center gap-3 text-primary-foreground/70 hover:text-accent transition-colors text-sm">
+              <a href="mailto:supervaluepharmacypl@gmail.com" className="flex items-center gap-3 text-primary-foreground/70 hover:text-accent transition-colors text-sm">
                 <Mail className="w-4 h-4 text-accent shrink-0" />
-                <span>info@supervaluepharmacy.in</span>
+                <span>supervaluepharmacypl@gmail.com</span>
               </a>
 
               <div className="flex items-center gap-3 mt-2">

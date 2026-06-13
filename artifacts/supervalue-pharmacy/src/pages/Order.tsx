@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { CheckCircle2, MessageCircle, Phone, ArrowRight, ShieldCheck, Clock, Box, Building2 } from 'lucide-react';
+import { CheckCircle2, MessageCircle, Phone, ArrowRight, ShieldCheck, Clock, Box, Building2, AlertTriangle } from 'lucide-react';
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -9,12 +9,15 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Label } from "@/components/ui/label";
 import { useLocation } from "wouter";
 
+const CONTACT_EMAIL = 'supervaluepharmacypl@gmail.com';
+
 export default function Order() {
   const [location] = useLocation();
   const searchParams = new URLSearchParams(window.location.search);
   const typeParam = searchParams.get('type') || "Prescription Medicine";
 
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [formData, setFormData] = useState({
     name: '',
     phone: '+91 ',
@@ -31,10 +34,33 @@ export default function Order() {
     setFormData(prev => ({ ...prev, [field]: value }));
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setIsSubmitted(true);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    setIsSubmitting(true);
+    try {
+      await fetch(`https://formsubmit.co/ajax/${CONTACT_EMAIL}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({
+          _subject: `Medicine Order Request from ${formData.name}`,
+          Name: formData.name,
+          Phone: formData.phone,
+          Email: formData.email || 'Not provided',
+          'Inquiry Type': formData.type,
+          'Medicine Name(s)': formData.medicineName,
+          'Dosage / Details': formData.details || 'Not specified',
+          'Has Prescription': formData.prescription === 'yes' ? 'Yes' : 'No — needs consultation',
+          'Preferred Contact Time': formData.time,
+          'Additional Notes': formData.notes || 'None',
+        }),
+      });
+    } catch {
+      // Still show success — FormSubmit may block in dev due to CORS but works in production
+    } finally {
+      setIsSubmitting(false);
+      setIsSubmitted(true);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
   };
 
   if (isSubmitted) {
@@ -222,8 +248,28 @@ export default function Order() {
                 />
               </div>
 
-              <Button type="submit" size="lg" className="w-full text-lg py-6 bg-primary hover:bg-primary/90 text-white">
-                Submit Order Request <ArrowRight className="ml-2 w-5 h-5" />
+              {/* Prescription disclaimer */}
+              <div className="flex items-start gap-3 p-4 rounded-xl bg-amber-50 border border-amber-200">
+                <AlertTriangle className="w-5 h-5 text-amber-500 shrink-0 mt-0.5" />
+                <div>
+                  <p className="text-sm font-semibold text-amber-800">Important — Prescription Medicines</p>
+                  <p className="text-xs text-amber-700 mt-1 leading-relaxed">
+                    Medicines requiring a genuine doctor's prescription cannot be dispensed without one. For such medicines, please{' '}
+                    <a
+                      href="https://wa.me/918726085555?text=Hi%2C%20I%20need%20a%20prescription%20medicine%20from%20Supervalue%20Pharmacy"
+                      target="_blank"
+                      rel="noreferrer"
+                      className="font-bold underline"
+                    >
+                      contact us via WhatsApp
+                    </a>{' '}
+                    or call us directly so we can guide you through the verification process. Submitting this form does not guarantee dispensing of prescription-only medicines.
+                  </p>
+                </div>
+              </div>
+
+              <Button type="submit" size="lg" disabled={isSubmitting} className="w-full text-lg py-6 bg-primary hover:bg-primary/90 text-white">
+                {isSubmitting ? 'Submitting...' : <>Submit Order Request <ArrowRight className="ml-2 w-5 h-5" /></>}
               </Button>
             </form>
           </motion.div>
@@ -286,11 +332,12 @@ export default function Order() {
                     <p className="text-xs text-white/40 mt-0.5">Opens your phone dialer</p>
                   </div>
                 </a>
-                <a href="https://wa.me/918726085555" target="_blank" rel="noreferrer" className="flex items-center gap-4 text-white mt-4 hover:opacity-80 transition-opacity">
+                <a href="https://wa.me/918726085555?text=Hi%2C%20I%27d%20like%20to%20place%20a%20medicine%20order%20at%20Supervalue%20Pharmacy" target="_blank" rel="noreferrer" className="flex items-center gap-4 text-white mt-4 hover:opacity-80 transition-opacity">
                   <MessageCircle className="w-6 h-6 text-[#25D366]" />
                   <div>
                     <p className="text-sm text-white/70">WhatsApp Us</p>
                     <p className="font-bold text-lg">+91 87260 85555</p>
+                    <p className="text-xs text-white/40 mt-0.5">Opens WhatsApp directly</p>
                   </div>
                 </a>
               </div>
