@@ -3,6 +3,7 @@ import { useLocation } from 'wouter';
 import Navbar from './Navbar';
 import Footer from './Footer';
 import FloatingActions from './FloatingActions';
+import GridBackground from './GridBackground';
 import { OrderModalProvider } from './OrderModal';
 
 export default function Layout({ children }: { children: React.ReactNode }) {
@@ -14,7 +15,8 @@ export default function Layout({ children }: { children: React.ReactNode }) {
 
   return (
     <OrderModalProvider>
-      <div className="flex flex-col min-h-screen">
+      <GridBackground />
+      <div className="relative z-10 flex flex-col min-h-screen">
         <Navbar />
         <main className="flex-grow pt-20">
           {children}
